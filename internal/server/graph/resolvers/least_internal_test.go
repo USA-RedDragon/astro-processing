@@ -31,7 +31,9 @@ func TestProgressOrderFollowsLeastFilter(t *testing.T) {
 			http.NotFound(w, req)
 			return
 		}
-		_ = json.NewEncoder(w).Encode(snap)
+		if err := json.NewEncoder(w).Encode(snap); err != nil {
+			t.Errorf("encode planning snapshot: %v", err)
+		}
 	}))
 	defer srv.Close()
 
